@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happy anniversary</title>
-<meta name="claude:search" content="เว็บไซต์เซอร์ไพรส์วันครบรอบให้แฟน โทนชมพูพาสเทลน่ารัก เริ่มด้วยหน้าล็อกให้กดรหัส แล้วกดเปิดซองจดหมาย จากนั้นมีตัวนับเวลาที่คบกัน อัลบั้มรูปโพลารอยด์ ไทม์ไลน์ความทรงจำ และจดหมายรัก A cute pastel pink anniversary surprise website, like a digital love letter or memory book.">
+<meta name="claude:search" content="เว็บไซต์เซอร์ไพรส์วันครบรอบให้แฟน โทนชมพูพาสเทลน่ารัก เริ่มด้วยหน้าล็อกให้กดรหัส แล้วกดเปิดซองจดหมาย จากนั้นมีตัวนับเวลาที่คบกัน อัลบั้มรูปโพลารอยด์ และจดหมายรัก A cute pastel pink anniversary surprise website, like a digital love letter or memory book.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -97,24 +97,8 @@ section{padding:72px 16px}
 .nav{display:flex;gap:12px;justify-content:center}
 .nav button{width:48px;height:48px;border-radius:50%;border:0;background:var(--card);color:var(--deep);font-size:22px;box-shadow:0 4px 0 var(--line)}
 
-/* timeline */
-.tl{position:relative;max-width:760px;margin:0 auto;padding:0;list-style:none}
-.tl::before{content:"";position:absolute;left:22px;top:6px;bottom:6px;width:4px;border-radius:4px;background:var(--line)}
-.tl li{position:relative;padding:0 0 30px 64px}
-.tl li::before{content:"";position:absolute;left:10px;top:4px;width:28px;height:28px;border-radius:50%;background:var(--pink);border:5px solid var(--bg);box-shadow:0 0 0 2px var(--pink)}
-.tl .d{font-size:14px;color:var(--deep);font-weight:700}
-.tl h3{font-size:24px;margin:2px 0 4px}
-.tl p{margin:0;color:var(--soft)}
-@media(min-width:760px){
-  .tl::before{left:50%;margin-left:-2px}
-  .tl li{width:50%;padding:0 46px 34px 0;text-align:right}
-  .tl li::before{left:auto;right:-14px}
-  .tl li:nth-child(even){margin-left:50%;padding:0 0 34px 46px;text-align:left}
-  .tl li:nth-child(even)::before{right:auto;left:-14px}
-}
-
 /* letter */
-.lt{background:var(--bg2)}
+
 .paper{max-width:680px;margin:0 auto;background:var(--card);border-radius:20px;padding:clamp(24px,5vw,48px);box-shadow:0 10px 0 var(--line);background-image:repeating-linear-gradient(transparent 0 35px,var(--line) 35px 36px);background-position:0 26px;line-height:36px;font-size:17px}
 .paper h3{font-size:30px;color:var(--deep);margin-bottom:10px;line-height:36px}
 .paper p{margin:0 0 36px}
@@ -190,13 +174,6 @@ footer .h{font-family:"Kanit";font-size:36px;color:var(--deep)}
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <h2 class="reveal">เส้นทางของเรา</h2>
-      <p class="sub reveal">จากวันแรก จนถึงวันนี้</p>
-      <ol class="tl" id="tl"></ol>
-    </div>
-  </section>
 
   <section class="lt">
     <div class="paper reveal" id="paper"></div>
@@ -226,13 +203,6 @@ const CONFIG = {
     {cap:"ครบ 1 เดือน", date:"25 ต.ค. 2569"},
     {cap:"ทริปเล็กๆ ด้วยกัน", date:"พ.ย. 2569"},
     {cap:"ธันวาคมแรกของเรา", date:"ธ.ค. 2569"}
-  ],
-  timeline: [
-    {d:"ก่อนหน้านั้น", t:"วันแรกที่เจอกัน", p:"ทักกันเพราะเรื่องเล็กๆ แต่จำได้ทุกคำ"},
-    {d:"25 ก.ย. 2569", t:"เป็นแฟนกันแล้ว", p:"วันที่เธอตอบตกลง ใจเต้นแรงที่สุด"},
-    {d:"25 ต.ค. 2569", t:"ครบ 1 เดือน", p:"เดือนแรกผ่านไปไวจนอยากให้เวลาเดินช้าลง"},
-    {d:"พ.ย. 2569", t:"ทริปแรกด้วยกัน", p:"ความทรงจำแรกที่อยากเก็บไว้นานๆ"},
-    {d:"วันนี้", t:"และยังอยู่ด้วยกัน", p:"ทุกวันกับเธอยังเป็นวันที่ชอบที่สุด"}
   ],
   letter: [
     "ถึงเธอคนเก่ง",
@@ -342,8 +312,6 @@ $("next").addEventListener("click", () => step(1));
 track.addEventListener("keydown", e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
 track.tabIndex = 0;
 
-// timeline
-$("tl").innerHTML = CONFIG.timeline.map(t => `<li class="reveal"><div class="d">${esc(t.d)}</div><h3>${esc(t.t)}</h3><p>${esc(t.p)}</p></li>`).join("");
 
 // letter
 const L = CONFIG.letter;
