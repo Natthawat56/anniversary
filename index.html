@@ -207,9 +207,9 @@ footer .h{font-family:"Kanit";font-size:36px;color:var(--deep)}
         </div>
         <div class="cond">โดยที่ x, y, z เป็นจำนวนเต็มบวก และ x &lt; y</div>
         <div class="ans">
-          <label>x = <input id="ax" inputmode="numeric" autocomplete="off" aria-label="คำตอบ x"></label>
-          <label>y = <input id="ay" inputmode="numeric" autocomplete="off" aria-label="คำตอบ y"></label>
-          <label>z = <input id="az" inputmode="numeric" autocomplete="off" aria-label="คำตอบ z"></label>
+          <label>x = <input id="ax" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" aria-label="คำตอบ x"></label>
+          <label>y = <input id="ay" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" aria-label="คำตอบ y"></label>
+          <label>z = <input id="az" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" aria-label="คำตอบ z"></label>
         </div>
         <div class="qbtns"><button id="check">ส่งคำตอบ</button><button id="hintb">ขอคำใบ้</button></div>
         <div class="qmsg" id="qmsg" aria-live="polite"></div>
@@ -235,8 +235,8 @@ footer .h{font-family:"Kanit";font-size:36px;color:var(--deep)}
 {
 /* ========= แก้ข้อมูลตรงนี้ ========= */
 const CONFIG = {
-  me: "มิว",
-  you: "ใบเตย",
+  me: "ภูผา",
+  you: "ไบโอ",
   start: "2026-09-25",          // วันที่เริ่มคบ (ปี-เดือน-วัน)
   passcode: "250969",           // รหัสหน้าล็อก
   hint: "คำใบ้: วันเดือนปี 6 หลัก",
@@ -395,6 +395,7 @@ $("check").addEventListener("click", () => {
   if (all) { $("qmsg").textContent = ""; setTimeout(() => solved(true), 500); }
   else $("qmsg").textContent = "ยังไม่ถูกน้า ช่องสีเขียวคือถูกแล้ว ลองช่องที่เหลืออีกที";
 });
+document.querySelectorAll(".ans input").forEach(el => el.addEventListener("input", () => { const d = el.value.replace(/\D/g, ""); if (d !== el.value) el.value = d; }));
 document.querySelectorAll(".ans input").forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter") $("check").click(); }));
 $("hintb").addEventListener("click", () => {
   $("qhint").classList.remove("hidden");
