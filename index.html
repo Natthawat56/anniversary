@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happy anniversary</title>
-<meta name="claude:search" content="เว็บไซต์เซอร์ไพรส์วันครบรอบให้แฟน โทนชมพูพาสเทลน่ารัก เริ่มด้วยหน้าล็อกให้กดรหัส แล้วกดเปิดซองจดหมาย จากนั้นมีตัวนับเวลาที่คบกัน อัลบั้มรูปโพลารอยด์ และจดหมายรัก A cute pastel pink anniversary surprise website, like a digital love letter or memory book.">
+<meta name="claude:search" content="เว็บไซต์เซอร์ไพรส์วันครบรอบให้แฟน โทนชมพูพาสเทลน่ารัก เริ่มด้วยหน้าล็อกให้กดรหัส แล้วกดเปิดซองจดหมาย จากนั้นมีตัวนับเวลาที่คบกัน อัลบั้มรูปโพลารอยด์ โจทย์คณิตระบบสมการ x y z ที่ต้องแก้ก่อนอ่าน และจดหมายรัก A cute pastel pink anniversary surprise website, like a digital love letter or memory book.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -103,6 +103,26 @@ section{padding:72px 16px}
 .paper h3{font-size:30px;color:var(--deep);margin-bottom:10px;line-height:36px}
 .paper p{margin:0 0 36px}
 .paper .sign{text-align:right;font-family:"Kanit";font-size:24px;color:var(--deep);margin:0}
+.quiz{max-width:680px;margin:0 auto 28px;background:var(--card);border-radius:24px;padding:clamp(22px,5vw,44px);box-shadow:0 10px 0 var(--line);text-align:center}
+.quiz h3{font-size:clamp(26px,5vw,34px);color:var(--deep)}
+.quiz .q{color:var(--soft);margin:6px 0 22px}
+.eqs{display:inline-grid;gap:10px;text-align:left;font:500 clamp(20px,4.6vw,26px)/1.3 "Kanit",sans-serif;background:var(--bg);border-radius:18px;padding:18px 26px;margin-bottom:10px}
+.eqs i{font-style:italic;color:var(--deep)}
+.cond{font-size:15px;color:var(--soft);margin:6px 0 24px}
+.ans{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.ans label{display:flex;align-items:center;gap:8px;font:600 22px "Kanit";color:var(--deep)}
+.ans input{width:84px;height:54px;border:2px solid var(--line);border-radius:14px;background:var(--bg2);color:var(--ink);font:600 22px "Prompt";text-align:center}
+.ans input:focus{outline:none;border-color:var(--deep)}
+.ans input.ok{border-color:#5cc59b;background:#eafaf3}
+.ans input.no{border-color:var(--deep);animation:shake .4s}
+.qbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.qbtns button{border:0;border-radius:999px;padding:12px 26px;font-weight:600}
+#check{background:var(--pink);color:#fff;box-shadow:0 5px 0 var(--deep)}
+#hintb{background:var(--bg2);color:var(--deep);box-shadow:0 5px 0 var(--line)}
+.qmsg{min-height:26px;margin-top:16px;color:var(--deep)}
+.qhint{margin-top:10px;color:var(--soft);font-size:15px}
+.code{font:600 clamp(40px,11vw,64px)/1 "Kanit";color:var(--deep);letter-spacing:.06em;margin:14px 0 4px}
+.code span{color:var(--pink)}
 footer{text-align:center;padding:50px 16px 70px;color:var(--soft)}
 footer .h{font-family:"Kanit";font-size:36px;color:var(--deep)}
 .note{font-size:13px;color:var(--soft);text-align:center;margin-top:10px}
@@ -176,7 +196,32 @@ footer .h{font-family:"Kanit";font-size:36px;color:var(--deep)}
 
 
   <section class="lt">
-    <div class="paper reveal" id="paper"></div>
+    <div class="quiz reveal" id="quiz">
+      <div id="qbody">
+        <h3>ไขโจทย์ก่อนอ่านจดหมาย</h3>
+        <p class="q">หาค่า <b>x</b>, <b>y</b> และ <b>z</b> จากระบบสมการนี้</p>
+        <div class="eqs">
+          <div><i>x</i> + <i>y</i> + <i>z</i> = 73</div>
+          <div><i>x</i>² + <i>y</i>² = 208</div>
+          <div><i>z</i> − <i>xy</i> = −43</div>
+        </div>
+        <div class="cond">โดยที่ x, y, z เป็นจำนวนเต็มบวก และ x &lt; y</div>
+        <div class="ans">
+          <label>x = <input id="ax" inputmode="numeric" autocomplete="off" aria-label="คำตอบ x"></label>
+          <label>y = <input id="ay" inputmode="numeric" autocomplete="off" aria-label="คำตอบ y"></label>
+          <label>z = <input id="az" inputmode="numeric" autocomplete="off" aria-label="คำตอบ z"></label>
+        </div>
+        <div class="qbtns"><button id="check">ส่งคำตอบ</button><button id="hintb">ขอคำใบ้</button></div>
+        <div class="qmsg" id="qmsg" aria-live="polite"></div>
+        <div class="qhint hidden" id="qhint"></div>
+      </div>
+      <div id="qdone" class="hidden">
+        <h3>เก่งมาก! ถูกทั้งหมด</h3>
+        <div class="code" id="code"></div>
+        <p class="q">นี่คือรหัสของเรา เลื่อนลงไปอ่านจดหมายได้เลย</p>
+      </div>
+    </div>
+    <div class="paper reveal hidden" id="paper"></div>
     <p class="note">ข้อความ ชื่อ และวันที่ทั้งหมดเป็นตัวอย่าง เปลี่ยนเป็นของจริงได้</p>
   </section>
 
@@ -216,7 +261,7 @@ const CONFIG = {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const state = {step: 0};
+const state = {step: 0, solved: false};
 
 // floating hearts
 const hearts = $("hearts");
@@ -322,10 +367,47 @@ $("paper").innerHTML = `<h3>${esc(L[0])}</h3>` + L.slice(1, -1).map(p => `<p>${e
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .15});
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
+// math quiz (answers: x=08, y=12, z=53)
+const ANS = {x: 8, y: 12, z: 53};
+const HINTS = [
+  "คำใบ้ 1: จากสมการแรกและสมการที่สาม ลองเขียน x + y และ xy ในรูปของ z",
+  "คำใบ้ 2: ใช้ (x + y)² = x² + y² + 2xy จะได้สมการกำลังสองของ z",
+  "คำใบ้ 3: z มีได้ 2 ค่า แต่มีค่าเดียวที่ทำให้ x, y เป็นจำนวนจริง"
+];
+let hintN = 0;
+const pad2 = n => String(n).padStart(2, "0");
+function solved(anim) {
+  state.solved = true;
+  $("qbody").classList.add("hidden");
+  $("qdone").classList.remove("hidden");
+  $("code").innerHTML = `${pad2(ANS.x)} <span>${pad2(ANS.y)}</span> ${pad2(ANS.z)}`;
+  $("paper").classList.remove("hidden");
+  $("paper").classList.add("in");
+  if (anim) for (let i = 0; i < 18; i++) setTimeout(heart, i * 50);
+}
+$("check").addEventListener("click", () => {
+  let all = true;
+  for (const k of ["x", "y", "z"]) {
+    const el = $("a" + k), v = el.value.trim();
+    const ok = /^\d+$/.test(v) && Number(v) === ANS[k];
+    el.classList.remove("ok", "no"); void el.offsetWidth;
+    el.classList.add(ok ? "ok" : "no");
+    if (!ok) all = false;
+  }
+  if (all) { $("qmsg").textContent = ""; setTimeout(() => solved(true), 500); }
+  else $("qmsg").textContent = "ยังไม่ถูกน้า ช่องสีเขียวคือถูกแล้ว ลองช่องที่เหลืออีกที";
+});
+document.querySelectorAll(".ans input").forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter") $("check").click(); }));
+$("hintb").addEventListener("click", () => {
+  $("qhint").classList.remove("hidden");
+  $("qhint").innerHTML = HINTS.slice(0, ++hintN).map(esc).join("<br>");
+  if (hintN >= HINTS.length) $("hintb").classList.add("hidden");
+});
+
 // keep step across reloads
 const hot = window.claude?.hot;
 hot?.snapshot(() => state);
-const boot = data => { if (data?.step) show(data.step); };
+const boot = data => { if (data?.step) show(data.step); if (data?.solved) solved(false); };
 hot?.ready ? hot.ready(boot) : boot(hot?.data);
 }
 </script>
