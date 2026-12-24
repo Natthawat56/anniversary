@@ -76,9 +76,9 @@ section{padding:48px 16px}
 @keyframes fade{from{opacity:0;transform:translateY(16px)}}
 .center{text-align:center}
 .wrap{max-width:1100px;margin:0 auto}
-.hero{display:grid;align-content:center;text-align:center;gap:10px;background:radial-gradient(circle at 50% 35%,var(--bg2),var(--bg) 70%)}
+.hero{display:grid;align-content:center;text-align:center;gap:10px}
 .hero .names{font-family:"Kanit";font-weight:600;font-size:clamp(44px,11vw,96px);color:var(--deep);line-height:1}
-.hero .names b{font-weight:400;color:#fff}
+.hero .names b{font-weight:400;color:#ff3b4e}
 .hero .since{color:var(--soft);font-size:18px}
 .count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:620px;margin:26px auto 0;width:100%}
 .count div{background:var(--card);border-radius:22px;padding:16px 6px;box-shadow:0 6px 0 var(--line)}
@@ -89,7 +89,6 @@ section{padding:48px 16px}
 .scrolldown{margin:30px auto 0;border:0;background:var(--red);color:#fff;border-radius:999px;padding:12px 26px;font-weight:600;box-shadow:0 5px 0 var(--dark)}
 
 /* gallery */
-.gal{background:var(--bg2)}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;padding:10px 8px 6px}
 @media(max-width:760px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pol p{font-size:15px}.pol small{font-size:12px}.pol{padding:8px 8px 12px}}
 .pol{background:#fff;padding:12px 12px 16px;border-radius:6px;box-shadow:0 12px 26px rgb(0 0 0/.35);transform:rotate(var(--r));transition:transform .25s}
@@ -143,12 +142,12 @@ footer .h{font-family:"Kanit";font-size:36px;color:var(--deep)}
 <div class="screen" id="lock">
   <div class="box">
     <svg class="lockart" viewBox="0 0 200 170" aria-hidden="true">
-      <path d="M100 160 C40 118 8 88 8 52 C8 26 28 8 52 8 C72 8 90 20 100 38 C110 20 128 8 148 8 C172 8 192 26 192 52 C192 88 160 118 100 160Z" fill="#f6c453"/>
+      <path d="M100 160 C40 118 8 88 8 52 C8 26 28 8 52 8 C72 8 90 20 100 38 C110 20 128 8 148 8 C172 8 192 26 192 52 C192 88 160 118 100 160Z" fill="#e0263c" stroke="#fff4ea" stroke-width="5"/>
       <path d="M38 40 C44 28 56 24 64 26" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".7"/>
       <rect x="72" y="70" width="56" height="44" rx="8" fill="#fff"/>
       <path d="M82 70 v-12 a18 18 0 0 1 36 0 v12" stroke="#fff" stroke-width="8" fill="none"/>
-      <circle cx="100" cy="88" r="6" fill="#d7263d"/><rect x="97" y="90" width="6" height="12" rx="3" fill="#d7263d"/>
-      <g fill="#1f7a4d"><path d="M150 18c10-6 24-4 30 4-10 2-18 8-22 16-4-8-10-14-8-20z"/><path d="M150 18c-4-10-16-16-26-14 6 6 8 16 6 24 6-6 14-10 20-10z"/></g><circle cx="150" cy="22" r="6" fill="#d7263d"/>
+      <circle cx="100" cy="88" r="6" fill="#e0263c"/><rect x="97" y="90" width="6" height="12" rx="3" fill="#e0263c"/>
+      <g fill="#1f7a4d"><path d="M150 18c10-6 24-4 30 4-10 2-18 8-22 16-4-8-10-14-8-20z"/><path d="M150 18c-4-10-16-16-26-14 6 6 8 16 6 24 6-6 14-10 20-10z"/></g><circle cx="150" cy="22" r="6" fill="#f6c453"/>
     </svg>
     <h1>สำหรับเธอคนเดียว</h1>
     <p>ใส่รหัสวันที่เราเริ่มคบกันนะ</p>
