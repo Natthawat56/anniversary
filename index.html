@@ -58,12 +58,13 @@ button:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
 /* envelope */
 #env h1{font-size:clamp(30px,7vw,44px);color:var(--deep);margin-bottom:18px}
 .envelope{position:relative;width:min(320px,82vw);aspect-ratio:3/2;margin:110px auto 24px;border:0;background:none;padding:0}
-.envelope .back{position:absolute;inset:0;background:var(--red);border-radius:10px}
-.envelope .letter{position:absolute;left:8%;right:8%;top:10%;bottom:6%;background:var(--card);border-radius:8px;display:grid;place-items:center;font-family:"Kanit";font-size:22px;color:var(--deep);transition:transform .7s .35s ease}
-.envelope .front{position:absolute;inset:0;border-radius:10px;background:var(--dark);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
-.envelope .flap{position:absolute;left:0;right:0;top:0;height:58%;background:var(--deep);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s ease;background:var(--red);z-index:2}
-.envelope .seal{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:3;width:54px;height:54px;border-radius:50%;background:var(--deep);display:grid;place-items:center;transition:opacity .3s}
-.envelope.open .flap{transform:rotateX(180deg);z-index:0}
+.envelope .back{position:absolute;inset:0;z-index:0;background:var(--red);border-radius:10px}
+.envelope .letter{position:absolute;z-index:2;left:8%;right:8%;top:10%;bottom:6%;background:var(--card);border-radius:8px;display:grid;place-items:center;font-family:"Kanit";font-size:22px;color:var(--deep);transition:transform .7s .35s ease}
+.envelope .front{position:absolute;inset:0;z-index:3;width:100%;height:100%;display:block;border-radius:0 0 10px 10px;overflow:hidden}
+.envelope .flap{position:absolute;left:0;right:0;top:0;height:58%;background:var(--deep);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s ease;background:var(--red);z-index:4}
+.envelope .seal{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:5;width:54px;height:54px;border-radius:50%;background:var(--deep);display:grid;place-items:center;transition:opacity .3s}
+.envelope.open .flap{transform:rotateX(180deg)}
+.envelope.behind .flap{z-index:1}
 .envelope.open .seal{opacity:0}
 .envelope.open .letter{transform:translateY(-55%)}
 .tap{color:var(--soft);animation:bob 1.6s ease-in-out infinite}
@@ -166,7 +167,7 @@ footer .h{font-family:"Kanit";font-size:36px;color:var(--deep)}
     <button class="envelope" id="envelope" aria-label="เปิดซองจดหมาย">
       <span class="back"></span>
       <span class="letter">I love you</span>
-      <span class="front"></span>
+      <svg class="front" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L150 112 L300 0 V190 Q300 200 290 200 H10 Q0 200 0 190 Z" fill="#0f4d2e"/></svg>
       <span class="flap"></span>
       <span class="seal"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="#c4192f" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.6.7-1.4 2.2-2.6 4.3-2.6 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></span>
     </button>
@@ -335,6 +336,7 @@ addEventListener("keydown", e => {
 // envelope
 $("envelope").addEventListener("click", () => {
   $("envelope").classList.add("open");
+  setTimeout(() => $("envelope").classList.add("behind"), reduce ? 0 : 300);
   for (let i = 0; i < 14; i++) setTimeout(heart, i * 60);
   setTimeout(() => show(2), reduce ? 0 : 1400);
 });
