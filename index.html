@@ -27,7 +27,7 @@ button:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
 .hidden{display:none!important}
 
 /* snow, hearts, lights */
-#hearts .s{top:-14px;bottom:auto;color:#fff;opacity:.85;animation:fall linear forwards}
+#hearts .s{top:-14px;bottom:auto;color:#fff;opacity:.85;animation:fall var(--t) linear var(--dl,0s) forwards}
 @keyframes fall{to{transform:translate(var(--dx),108vh) rotate(160deg)}}
 .lights{position:fixed;top:0;left:0;right:0;height:34px;z-index:3;pointer-events:none;display:flex;justify-content:space-around;background:radial-gradient(120% 26px at 50% -6px,transparent 22px,#2b2b2b 23px,#2b2b2b 25px,transparent 26px) 0 0/80px 34px repeat-x}
 .lights i{width:11px;height:17px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin-top:16px;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:blink 1.6s ease-in-out infinite;animation-delay:var(--d)}
@@ -131,7 +131,7 @@ footer .h{font-family:"Kanit";font-size:36px;color:var(--deep)}
 
 .reveal{opacity:0;transform:translateY(24px);transition:.7s ease}
 .reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#hearts .s{animation:fall var(--t) linear var(--dl,0s) forwards!important}.reveal{opacity:1;transform:none}}
 @media(max-width:520px){.count{gap:8px}.count div{border-radius:16px;padding:12px 2px}}
 </style>
 </head>
@@ -280,8 +280,8 @@ function heart() {
   hearts.appendChild(s);
   s.addEventListener("animationend", () => s.remove());
 }
-function snow() {
-  if (reduce || document.hidden) return;
+function snow(pre) {
+  if (document.hidden && !pre) return;
   const s = document.createElement("span");
   s.className = "s";
   s.textContent = Math.random() < .3 ? "❄" : "●";
@@ -290,11 +290,14 @@ function snow() {
   s.style.fontSize = (big ? 12 + Math.random() * 12 : 4 + Math.random() * 6) + "px";
   s.style.opacity = .5 + Math.random() * .5;
   s.style.setProperty("--dx", (Math.random() * 80 - 40) + "px");
-  s.style.animationDuration = 7 + Math.random() * 7 + "s";
+  const dur = 7 + Math.random() * 7;
+  s.style.setProperty("--t", dur + "s");
+  if (pre) s.style.setProperty("--dl", -Math.random() * dur + "s");
   hearts.appendChild(s);
   s.addEventListener("animationend", () => s.remove());
 }
-setInterval(snow, 150);
+for (let i = 0; i < 60; i++) snow(true);
+setInterval(snow, 110);
 const COLORS = ["#ff4d5e", "#f6c453", "#4cd28a", "#5ab0ff"];
 $("lights").innerHTML = Array.from({length: 24}, (_, i) => `<i style="--c:${COLORS[i % 4]};--d:${(i % 3) * .5}s"></i>`).join("");
 
