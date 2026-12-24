@@ -4,21 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happy anniversary</title>
-<meta name="claude:search" content="เว็บไซต์เซอร์ไพรส์วันครบรอบให้แฟน โทนชมพูพาสเทลน่ารัก เริ่มด้วยหน้าล็อกให้กดรหัส แล้วกดเปิดซองจดหมาย จากนั้นมีตัวนับเวลาที่คบกัน อัลบั้มรูปโพลารอยด์ โจทย์คณิตระบบสมการ x y z ที่ต้องแก้ก่อนอ่าน และจดหมายรัก A cute pastel pink anniversary surprise website, like a digital love letter or memory book.">
+<meta name="claude:search" content="เว็บไซต์เซอร์ไพรส์วันครบรอบให้แฟนในธีมคริสต์มาส พื้นเขียวสนมีหิมะตกและไฟประดับ เริ่มด้วยหน้าล็อกให้กดรหัส แล้วกดเปิดซองจดหมาย จากนั้นมีตัวนับเวลาที่คบกัน อัลบั้มรูปโพลารอยด์ โจทย์คณิตระบบสมการ x y z ที่ต้องแก้ก่อนอ่าน และจดหมายรัก A Christmas-themed anniversary surprise website with falling snow, like a digital love letter or memory book.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
-  --bg:light-dark(#fff0f5,#2a1424);
-  --bg2:light-dark(#fff8fb,#3a1c31);
-  --card:light-dark(#ffffff,#4a2440);
-  --ink:light-dark(#5b2340,#ffe6ef);
-  --soft:light-dark(#9a5a78,#e6b3c8);
-  --pink:light-dark(#ff7aa2,#ff8fb3);
-  --deep:light-dark(#e2457a,#ff6f9c);
-  --mint:light-dark(#bfeee0,#3d6e62);
-  --line:light-dark(#ffc2d4,#6a3458)}
+  --bg:#123f2f;--bg2:#0e3326;--card:#fffaf1;
+  --ink:#fdf4e6;--soft:#c9dccf;
+  --pink:#d7263d;--deep:#f6c453;--red:#d7263d;--dark:#8e1b2a;
+  --line:#8e1b2a}
+.count div,.pad button:not(.ghost),.quiz,.paper,.envelope .letter{--ink:#3b1f17;--soft:#7d6157;--deep:#c4192f;--pink:#d7263d;--bg:#f5ecdd;--bg2:#fbf5ea;--line:#ecd9c3;color:var(--ink)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -30,13 +26,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
 .hidden{display:none!important}
 
-/* floating hearts */
+/* snow, hearts, lights */
+#hearts .s{top:-14px;bottom:auto;color:#fff;opacity:.85;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),108vh) rotate(160deg)}}
+.lights{position:fixed;top:0;left:0;right:0;height:34px;z-index:3;pointer-events:none;display:flex;justify-content:space-around;background:radial-gradient(120% 26px at 50% -6px,transparent 22px,#2b2b2b 23px,#2b2b2b 25px,transparent 26px) 0 0/80px 34px repeat-x}
+.lights i{width:11px;height:17px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin-top:16px;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:blink 1.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes blink{50%{opacity:.35;box-shadow:none}}
 #hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-#hearts span{position:absolute;bottom:-40px;color:var(--pink);opacity:.5;animation:up linear forwards}
+#hearts span{position:absolute;bottom:-40px;color:#ff5a6e;opacity:.8;animation:up linear forwards}
 @keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
 
 /* screens */
-.screen{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:32px 16px;text-align:center}
+.screen{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:48px 16px 32px;text-align:center}
 .screen .box{width:min(420px,100%)}
 
 /* lock */
@@ -44,8 +45,8 @@ button:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
 #lock p{color:var(--soft);margin:6px 0 20px}
 .lockart{width:min(220px,55vw);margin:0 auto 10px;display:block}
 .dots{display:flex;gap:14px;justify-content:center;margin:0 0 22px}
-.dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--pink);transition:.2s}
-.dots i.on{background:var(--pink);transform:scale(1.1)}
+.dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--deep);transition:.2s}
+.dots i.on{background:var(--deep);transform:scale(1.1)}
 .dots.shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 .pad{display:grid;grid-template-columns:repeat(3,minmax(0,76px));gap:14px;justify-content:center}
@@ -57,11 +58,11 @@ button:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
 /* envelope */
 #env h1{font-size:clamp(30px,7vw,44px);color:var(--deep);margin-bottom:18px}
 .envelope{position:relative;width:min(320px,82vw);aspect-ratio:3/2;margin:110px auto 24px;border:0;background:none;padding:0}
-.envelope .back{position:absolute;inset:0;background:var(--pink);border-radius:10px}
+.envelope .back{position:absolute;inset:0;background:var(--red);border-radius:10px}
 .envelope .letter{position:absolute;left:8%;right:8%;top:10%;bottom:6%;background:var(--card);border-radius:8px;display:grid;place-items:center;font-family:"Kanit";font-size:22px;color:var(--deep);transition:transform .7s .35s ease}
-.envelope .front{position:absolute;inset:0;border-radius:10px;background:var(--deep);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
-.envelope .flap{position:absolute;left:0;right:0;top:0;height:58%;background:var(--deep);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s ease;background:var(--pink);z-index:2}
-.envelope .seal{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:3;width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:opacity .3s}
+.envelope .front{position:absolute;inset:0;border-radius:10px;background:var(--dark);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.envelope .flap{position:absolute;left:0;right:0;top:0;height:58%;background:var(--deep);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s ease;background:var(--red);z-index:2}
+.envelope .seal{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:3;width:54px;height:54px;border-radius:50%;background:var(--deep);display:grid;place-items:center;transition:opacity .3s}
 .envelope.open .flap{transform:rotateX(180deg);z-index:0}
 .envelope.open .seal{opacity:0}
 .envelope.open .letter{transform:translateY(-55%)}
@@ -77,7 +78,7 @@ section{padding:48px 16px}
 .wrap{max-width:1100px;margin:0 auto}
 .hero{display:grid;align-content:center;text-align:center;gap:10px;background:radial-gradient(circle at 50% 35%,var(--bg2),var(--bg) 70%)}
 .hero .names{font-family:"Kanit";font-weight:600;font-size:clamp(44px,11vw,96px);color:var(--deep);line-height:1}
-.hero .names b{font-weight:400;color:var(--pink)}
+.hero .names b{font-weight:400;color:var(--red)}
 .hero .since{color:var(--soft);font-size:18px}
 .count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:620px;margin:26px auto 0;width:100%}
 .count div{background:var(--card);border-radius:22px;padding:16px 6px;box-shadow:0 6px 0 var(--line)}
@@ -85,18 +86,18 @@ section{padding:48px 16px}
 .count small{color:var(--soft);font-size:14px}
 .big{margin-top:22px;font-size:19px}
 .big strong{color:var(--deep);font-size:1.3em}
-.scrolldown{margin:30px auto 0;border:0;background:var(--pink);color:#fff;border-radius:999px;padding:12px 26px;font-weight:600;box-shadow:0 5px 0 var(--deep)}
+.scrolldown{margin:30px auto 0;border:0;background:var(--red);color:#fff;border-radius:999px;padding:12px 26px;font-weight:600;box-shadow:0 5px 0 var(--dark)}
 
 /* gallery */
 .gal{background:var(--bg2)}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;padding:10px 8px 6px}
 @media(max-width:760px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pol p{font-size:15px}.pol small{font-size:12px}.pol{padding:8px 8px 12px}}
-.pol{background:#fff;padding:12px 12px 16px;border-radius:6px;box-shadow:0 10px 24px rgb(226 69 122/.18);transform:rotate(var(--r));transition:transform .25s}
+.pol{background:#fff;padding:12px 12px 16px;border-radius:6px;box-shadow:0 12px 26px rgb(0 0 0/.35);transform:rotate(var(--r));transition:transform .25s}
 .pol:hover{transform:rotate(0) scale(1.03)}
-.pol .ph{aspect-ratio:1;border-radius:3px;border:2px dashed #ffb3c9;background:#fff0f5;display:grid;place-items:center;color:#d8829f;font-size:14px;text-align:center;gap:4px;align-content:center}
+.pol .ph{aspect-ratio:1;border-radius:3px;border:2px dashed #e0b9a2;background:#fbf1e6;display:grid;place-items:center;color:#b5654f;font-size:14px;text-align:center;gap:4px;align-content:center}
 .pol .ph svg{width:44px;height:44px}
-.pol p{margin:10px 0 0;font-family:"Kanit";color:#5b2340;font-size:19px;text-align:center}
-.pol small{display:block;text-align:center;color:#b07592;font-size:13px}
+.pol p{margin:10px 0 0;font-family:"Kanit";color:#3b1f17;font-size:19px;text-align:center}
+.pol small{display:block;text-align:center;color:#8a6a5e;font-size:13px}
 
 /* letter */
 
@@ -118,7 +119,7 @@ section{padding:48px 16px}
 .ans input.no{border-color:var(--deep);animation:shake .4s}
 .qbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 .qbtns button{border:0;border-radius:999px;padding:12px 26px;font-weight:600}
-#check{background:var(--pink);color:#fff;box-shadow:0 5px 0 var(--deep)}
+#check{background:var(--red);color:#fff;box-shadow:0 5px 0 var(--dark)}
 #hintb{background:var(--bg2);color:var(--deep);box-shadow:0 5px 0 var(--line)}
 .qmsg{min-height:26px;margin-top:16px;color:var(--deep)}
 .qhint{margin-top:10px;color:var(--soft);font-size:15px}
@@ -136,16 +137,18 @@ footer .h{font-family:"Kanit";font-size:36px;color:var(--deep)}
 </head>
 <body>
 <div id="hearts" aria-hidden="true"></div>
+<div class="lights" id="lights" aria-hidden="true"></div>
 
 <!-- 1. หน้าล็อก -->
 <div class="screen" id="lock">
   <div class="box">
     <svg class="lockart" viewBox="0 0 200 170" aria-hidden="true">
-      <path d="M100 160 C40 118 8 88 8 52 C8 26 28 8 52 8 C72 8 90 20 100 38 C110 20 128 8 148 8 C172 8 192 26 192 52 C192 88 160 118 100 160Z" fill="#ff7aa2"/>
+      <path d="M100 160 C40 118 8 88 8 52 C8 26 28 8 52 8 C72 8 90 20 100 38 C110 20 128 8 148 8 C172 8 192 26 192 52 C192 88 160 118 100 160Z" fill="#d7263d"/>
       <path d="M38 40 C44 28 56 24 64 26" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".7"/>
       <rect x="72" y="70" width="56" height="44" rx="8" fill="#fff"/>
       <path d="M82 70 v-12 a18 18 0 0 1 36 0 v12" stroke="#fff" stroke-width="8" fill="none"/>
-      <circle cx="100" cy="88" r="6" fill="#e2457a"/><rect x="97" y="90" width="6" height="12" rx="3" fill="#e2457a"/>
+      <circle cx="100" cy="88" r="6" fill="#d7263d"/><rect x="97" y="90" width="6" height="12" rx="3" fill="#d7263d"/>
+      <g fill="#1f7a4d"><path d="M150 18c10-6 24-4 30 4-10 2-18 8-22 16-4-8-10-14-8-20z"/><path d="M150 18c-4-10-16-16-26-14 6 6 8 16 6 24 6-6 14-10 20-10z"/></g><circle cx="150" cy="22" r="6" fill="#f6c453"/>
     </svg>
     <h1>สำหรับเธอคนเดียว</h1>
     <p>ใส่รหัสวันที่เราเริ่มคบกันนะ</p>
@@ -164,7 +167,7 @@ footer .h{font-family:"Kanit";font-size:36px;color:var(--deep)}
       <span class="letter">I love you</span>
       <span class="front"></span>
       <span class="flap"></span>
-      <span class="seal"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="#e2457a" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.6.7-1.4 2.2-2.6 4.3-2.6 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></span>
+      <span class="seal"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="#c4192f" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.6.7-1.4 2.2-2.6 4.3-2.6 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></span>
     </button>
     <div class="tap">แตะที่ซองเพื่อเปิด</div>
   </div>
@@ -229,8 +232,8 @@ footer .h{font-family:"Kanit";font-size:36px;color:var(--deep)}
     <div class="paper" id="paper"></div>
     <p class="note">ข้อความและรูปยังเป็นตัวอย่าง เปลี่ยนเป็นของจริงได้</p>
     <footer>
-      <div class="h">Happy anniversary</div>
-      <div>ขอบคุณที่อยู่ด้วยกันมาตลอดนะ</div>
+      <div class="h">Merry Christmas</div>
+      <div>และสุขสันต์วันครบรอบนะ ขอบคุณที่อยู่ด้วยกันมาตลอด</div>
     </footer>
   </section>
 </main>
@@ -244,7 +247,7 @@ const CONFIG = {
   start: "2026-09-25",          // วันที่เริ่มคบ (ปี-เดือน-วัน)
   passcode: "250969",           // รหัสหน้าล็อก
   hint: "คำใบ้: วันเดือนปี 6 หลัก",
-  occasion: "Happy anniversary",
+  occasion: "Merry Christmas & Happy anniversary",
   photos: [
     {cap:"วันแรกที่เป็นแฟนกัน", date:"25 ก.ย. 2569"},
     {cap:"เดทแรกของเรา", date:"ก.ย. 2569"},
@@ -277,7 +280,23 @@ function heart() {
   hearts.appendChild(s);
   s.addEventListener("animationend", () => s.remove());
 }
-setInterval(heart, 700);
+function snow() {
+  if (reduce || document.hidden) return;
+  const s = document.createElement("span");
+  s.className = "s";
+  s.textContent = Math.random() < .3 ? "❄" : "●";
+  const big = s.textContent === "❄";
+  s.style.left = Math.random() * 100 + "%";
+  s.style.fontSize = (big ? 12 + Math.random() * 12 : 4 + Math.random() * 6) + "px";
+  s.style.opacity = .5 + Math.random() * .5;
+  s.style.setProperty("--dx", (Math.random() * 80 - 40) + "px");
+  s.style.animationDuration = 7 + Math.random() * 7 + "s";
+  hearts.appendChild(s);
+  s.addEventListener("animationend", () => s.remove());
+}
+setInterval(snow, 150);
+const COLORS = ["#ff4d5e", "#f6c453", "#4cd28a", "#5ab0ff"];
+$("lights").innerHTML = Array.from({length: 24}, (_, i) => `<i style="--c:${COLORS[i % 4]};--d:${(i % 3) * .5}s"></i>`).join("");
 
 // lock
 let code = "";
